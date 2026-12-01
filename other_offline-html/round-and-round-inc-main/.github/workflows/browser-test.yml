@@ -1,0 +1,45 @@
+name: Browser smoke test
+on: [push, workflow_dispatch]
+jobs:
+  browser-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: python3 -m http.server 8765 &
+      - run: node tests/smoke.cjs
+      - run: node tests/ui-fidelity.cjs
+      - run: node tests/mobile-toolbar.cjs
+      - run: node tests/extended.cjs
+      - run: node tests/economy-fidelity.cjs
+      - run: node tests/physics.cjs
+      - run: node tests/manual-crowd.cjs
+      - run: node tests/crowd-flow.cjs
+      - run: node tests/queue-handoff-visual.cjs
+      - run: node tests/renderer-depth.cjs
+      - run: node tests/crowd-flow-webgl.cjs
+      - run: node tests/crowd-flow-webgl1.cjs
+      - run: node tests/gamepad.cjs
+      - run: node tests/progression.cjs
+      - run: node tests/events.cjs
+      - run: node tests/stages.cjs
+      - run: node tests/subway.cjs
+      - run: node tests/flywheel.cjs
+      - run: node tests/transit-combo.cjs
+      - run: node tests/luxury-traffic.cjs
+      - run: node tests/site-arrivals.cjs
+      - run: node tests/seaside-wave.cjs
+      - run: node tests/settings.cjs
+      - run: node tests/crowd-display.cjs
+      - run: node tests/performance-warning.cjs
+      - run: node tests/perks.cjs
+      - run: node tests/deliveries.cjs
+      - run: node tests/contracts.cjs
+      - run: node tests/orbital.cjs
+      - run: node tests/giants.cjs
+      - run: node tests/collections.cjs
+      - run: node tests/achievements.cjs
