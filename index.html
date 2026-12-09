@@ -336,7 +336,7 @@
         let DecryptedFullMessage = JSON.parse(atob(DecryptedBase32))
         if (DecryptedFullMessage["D"] + DecryptedFullMessage["T"] > Math.floor(Date.now() / 1000)){
             if (await generatePassword(DecryptedFullMessage["D"], DecryptedFullMessage["T"], DecryptedFullMessage["PID"]) == DecryptedFullMessage["PS"]){
-                window.location.href="main/offline_games.html"
+                window.location.href="main/index.html"
         }
         }
         else{
@@ -607,7 +607,7 @@
             if (DecryptedFullMessage["D"] + DecryptedFullMessage["T"] > Math.floor(Date.now() / 1000)){
                 if (await generatePassword(DecryptedFullMessage["D"], DecryptedFullMessage["T"], DecryptedFullMessage["PID"]) == DecryptedFullMessage["PS"]){
                     localStorage.setItem('token',user_response)
-                    window.location.href="main/offline_games.html"
+                    window.location.href="main/index.html"
                     }
                 }
             else{
