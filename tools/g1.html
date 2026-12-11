@@ -17,6 +17,7 @@
             left:0;
             top:0;
             width:100%;
+            height:100dvh;
             background-color:#020407;
             
         }
@@ -31,8 +32,8 @@
             display: flex;
             flex-direction: column;
             align-items: stretch;
-            width: 100%;
-            aspect-ratio: 1 / 1.2;
+            width: 152px;
+            /* aspect-ratio: 1 / 1.2; */        
             background-color: #000208;
             border: 1px solid #281e53;
             border-radius: 1px;
@@ -75,11 +76,13 @@
 
         #GameList {
             width: 100%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            display: flex;
+            flex-wrap:wrap;
+            /* grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); */
             gap: 20px;
             padding: 0 5px;
             box-sizing: border-box;
+            height:100%;
         }
 
         #TopNav {
@@ -686,6 +689,33 @@
         function LoadStash() {
             window.location.href = "game_stash.html";
         }
+
+            function handleResize() {
+                const GL = document.getElementById("GameList");
+                const buttons = document.querySelectorAll(".GameButtonContainer");
+
+                const gap = 20;
+                const minWidth = 152;
+                const padding = 10;
+
+                const availableWidth = GL.clientWidth - padding;
+
+                const columns = Math.max(
+                    1,
+                    Math.floor((availableWidth + gap) / (minWidth + gap))
+                );
+
+                const GW =
+                    (availableWidth - (columns - 1) * gap) / columns;
+
+                buttons.forEach(button => {
+                    button.style.width = GW + "px";
+                });
+            }
+
+        window.addEventListener("resize", handleResize);
+    
+        handleResize();
     </script>
 
 </body>
